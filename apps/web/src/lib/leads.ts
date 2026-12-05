@@ -63,7 +63,10 @@ export async function submitLead(lead: Lead): Promise<void> {
     }
     case 'webhook': {
       if (!WEBHOOK_URL) throw new Error('Webhook sin configurar');
-      await postJson(WEBHOOK_URL, { ...payload, llegada: typeof document === 'undefined' ? '' : document.referrer });
+      // `llegada`: la red de la que vino la visita (instagram, facebook, google o tiktok);
+      // el CRM ignora cualquier otro valor, por eso no se manda la URL de origen.
+      const { llegadaActual } = await import('@/lib/atribucion');
+      await postJson(WEBHOOK_URL, { ...payload, llegada: llegadaActual()?.red ?? '' });
       return;
     }
     default:

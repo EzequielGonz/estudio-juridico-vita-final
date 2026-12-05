@@ -1,3 +1,5 @@
+import { mensajeConOrigen } from '@/lib/atribucion';
+
 /** Logo servido desde el propio sitio (el CDN de Hostinger dejó de responder). */
 export const LOGO_URL = '/logo-marca.png';
 export const LOGO_TRANSPARENT_URL = '/logo-marca.png';
@@ -34,6 +36,12 @@ export const PHONE_E164 = '+5491138582311';
 
 /** WhatsApp: solo números, con código de país y 9. Ej: '5491140000000'. */
 export const WHATSAPP_NUMBER = '5491138582311';
+/**
+ * Frase con la que el CRM reconoce que la consulta vino de esta web (Ajustes del
+ * rubro Jurídico › identificadores de origen). Se suma sola a todos los mensajes
+ * de WhatsApp. Si se cambia acá, hay que cambiarla también en el panel.
+ */
+export const FRASE_ORIGEN_WEB = 'vengo de la web de Estudio Jurídico VITA';
 /** Mensaje precargado por defecto al abrir WhatsApp. */
 export const WHATSAPP_DEFAULT_MESSAGE = 'Hola VITA Abogados, quiero hacer una consulta sobre mi caso.';
 
@@ -65,9 +73,13 @@ export const INDEXNOW_KEY = 'c092abc96ff50bd6c30bfc57c90c3b6c';
 
 /* ======================= Derivados — no hace falta editar ======================= */
 
-/** Link de WhatsApp con un mensaje precargado (cada artículo manda uno propio). */
+/**
+ * Link de WhatsApp con un mensaje precargado (cada artículo manda uno propio).
+ * Siempre lleva la frase de origen; la red de llegada se suma al hacer clic
+ * (components/medicion.tsx).
+ */
 export function whatsappUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
-  const text = encodeURIComponent(message);
+  const text = encodeURIComponent(mensajeConOrigen(message, FRASE_ORIGEN_WEB));
   return WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
     : `https://api.whatsapp.com/send?text=${text}`;

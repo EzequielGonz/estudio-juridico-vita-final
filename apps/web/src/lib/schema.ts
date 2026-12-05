@@ -43,6 +43,8 @@ export function legalServiceSchema(origin: string) {
       'Accidentes in itinere',
       'Enfermedades profesionales',
       'Indemnizaciones por lesiones',
+      'Derecho civil',
+      'Derecho penal',
     ],
     sameAs: SOCIAL_LINKS.length ? SOCIAL_LINKS : undefined,
   };

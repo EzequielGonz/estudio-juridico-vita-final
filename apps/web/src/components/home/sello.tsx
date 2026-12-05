@@ -37,6 +37,9 @@ export function Sello() {
   useEffect(() => {
     const canvas = lienzo.current;
     if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Con «ahorro de datos» o conexión lenta tampoco se bajan los ~600 KB de Three.js: queda el sello 2D.
+    const red = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (red?.saveData || /(^|-)2g$|^3g$/.test(red?.effectiveType ?? '')) return;
     let cancelado = false;
     let destruir: (() => void) | undefined;
     const eventos = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'] as const;
