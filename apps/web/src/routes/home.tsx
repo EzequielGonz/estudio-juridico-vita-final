@@ -14,8 +14,8 @@ import { Movimiento } from '@/components/home/movimiento';
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
   return seo({ matches, location }, {
-    title: `Abogados de accidentes de tránsito y laborales | ${FIRM_NAME}`,
-    description: 'Abogados de accidentes de tránsito en CABA y GBA y de accidentes laborales y reclamos a la ART en todo el país. Conocé tus derechos y consultá tu caso.',
+    title: `Abogados de accidentes de tránsito y ART en CABA | ${FIRM_NAME}`,
+    description: 'Abogados de accidentes de tránsito en CABA y GBA y de accidentes laborales y reclamos a la ART en todo el país. Consultá tu caso por WhatsApp.',
     image: SHARE_IMAGE_URL,
     jsonLd: [legalServiceSchema(origin), websiteSchema(origin)],
   });

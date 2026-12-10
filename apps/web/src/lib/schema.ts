@@ -2,11 +2,33 @@
  * Datos estructurados (JSON-LD) para Google y otros buscadores. No se ven en la
  * página: le dicen al buscador qué es el estudio, dónde trabaja y qué es cada artículo.
  */
-import { ADDRESS, EMAIL, FIRM_NAME, LOGO_ABSOLUTE_URL, PHONE, REVIEWER, SOCIAL_LINKS } from '@/constants/brand';
+import { ADDRESS, EMAIL, FIRM_LONG_NAME, FIRM_NAME, LOGO_ABSOLUTE_URL, PHONE, PHONE_E164, REVIEWER, SOCIAL_LINKS } from '@/constants/brand';
 
 const CONTEXT = 'https://schema.org';
 
 export const firmId = (origin: string) => `${origin}/#estudio`;
+
+/** Zonas donde atiende el estudio: tránsito en CABA y GBA; laboral y ART en todo el país. */
+const CABA = { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' };
+const GBA = { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' };
+const PBA = { '@type': 'AdministrativeArea', name: 'Provincia de Buenos Aires' };
+const ARGENTINA = { '@type': 'Country', name: 'Argentina' };
+
+/** Servicios con página propia en el sitio (no se suma nada que el sitio no muestre). */
+const SERVICIOS = [
+  {
+    name: 'Abogados de accidentes de tránsito en CABA y GBA',
+    path: '/accidentes-de-transito',
+    description: 'Reclamos por choques, accidentes de moto, peatones, bicicletas y colectivos en CABA y el conurbano.',
+    areaServed: [CABA, GBA],
+  },
+  {
+    name: 'Abogados de accidentes laborales y reclamos a la ART',
+    path: '/accidentes-laborales',
+    description: 'Accidentes de trabajo, accidentes in itinere, enfermedades profesionales y reclamos a la ART en todo el país.',
+    areaServed: [ARGENTINA],
+  },
+];
 
 export function legalServiceSchema(origin: string) {
   const hasAddress = Boolean(ADDRESS.street && ADDRESS.locality);
@@ -18,9 +40,19 @@ export function legalServiceSchema(origin: string) {
     url: `${origin}/`,
     logo: LOGO_ABSOLUTE_URL,
     image: LOGO_ABSOLUTE_URL,
-    telephone: PHONE || undefined,
+    alternateName: FIRM_LONG_NAME,
+    telephone: PHONE_E164 || PHONE || undefined,
     email: EMAIL || undefined,
     priceRange: '$$',
+    knowsLanguage: 'es-AR',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: PHONE_E164 || PHONE || undefined,
+      email: EMAIL || undefined,
+      availableLanguage: 'es-AR',
+      areaServed: 'AR',
+    },
     address: hasAddress
       ? {
           '@type': 'PostalAddress',
@@ -31,11 +63,7 @@ export function legalServiceSchema(origin: string) {
           addressCountry: ADDRESS.country,
         }
       : undefined,
-    areaServed: [
-      { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' },
-      { '@type': 'AdministrativeArea', name: 'Provincia de Buenos Aires' },
-      { '@type': 'Country', name: 'Argentina' },
-    ],
+    areaServed: [CABA, GBA, PBA, ARGENTINA],
     knowsAbout: [
       'Accidentes de tránsito',
       'Accidentes laborales',
@@ -43,7 +71,25 @@ export function legalServiceSchema(origin: string) {
       'Accidentes in itinere',
       'Enfermedades profesionales',
       'Indemnizaciones por lesiones',
+      'Derecho civil',
+      'Derecho laboral',
+      'Derecho penal',
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Servicios de ${FIRM_NAME}`,
+      itemListElement: SERVICIOS.map(servicio => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: servicio.name,
+          description: servicio.description,
+          url: `${origin}${servicio.path}`,
+          areaServed: servicio.areaServed,
+          provider: { '@id': firmId(origin) },
+        },
+      })),
+    },
     sameAs: SOCIAL_LINKS.length ? SOCIAL_LINKS : undefined,
   };
 }
@@ -55,6 +101,7 @@ export function websiteSchema(origin: string) {
     '@id': `${origin}/#sitio`,
     url: `${origin}/`,
     name: FIRM_NAME,
+    alternateName: [FIRM_LONG_NAME, 'Estudio Jurídico VITA'],
     inLanguage: 'es-AR',
     publisher: { '@id': firmId(origin) },
   };
