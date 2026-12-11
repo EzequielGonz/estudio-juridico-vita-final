@@ -450,3 +450,17 @@ html.menu-abierto { overflow: hidden; }
 /* Contraste AA (11/12): grises chicos un tono más oscuros, misma paleta */
 .whatsapp-option > span, .form-bottom > span, .footer-bottom, .footer-bottom > span { color: #706d67; }
 .footer-name small { color: #736c60; }
+
+/* Portada (11/12): un solo botón principal por pantalla y la Justicia entera en celular */
+.cabecera-wa { background: transparent; color: var(--oro-claro); box-shadow: inset 0 0 0 1.5px var(--oro); }
+.cabecera-wa:hover { background: rgba(208, 169, 52, .14); color: #fff; box-shadow: inset 0 0 0 1.5px var(--oro-claro); }
+.cabecera.is-solida .cabecera-wa { color: var(--oro-claro); }
+@media (max-width: 640px) {
+  .opcion-accion { width: auto; height: 40px; padding: 0 13px; gap: 6px; font-size: 13px; }
+  .opcion-accion svg { width: 16px; height: 16px; }
+  .sello { width: min(68vw, 280px); margin-top: 28px; }
+}
+@media (max-width: 380px) {
+  .opcion-accion { width: 44px; height: 44px; padding: 0; gap: 0; font-size: 0; }
+  .opcion-accion svg { width: 20px; height: 20px; }
+}
