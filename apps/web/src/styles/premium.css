@@ -446,3 +446,7 @@ html.menu-abierto { overflow: hidden; }
   .sello-guilloche, .sello-brillo { animation: none !important; }
   .sello-guilloche path, .sello-guilloche circle { stroke-dashoffset: 0; animation: none !important; }
 }
+
+/* Contraste AA (11/12): grises chicos un tono más oscuros, misma paleta */
+.whatsapp-option > span, .form-bottom > span, .footer-bottom, .footer-bottom > span { color: #706d67; }
+.footer-name small { color: #736c60; }
