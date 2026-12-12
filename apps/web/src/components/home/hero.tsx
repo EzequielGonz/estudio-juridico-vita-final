@@ -1,6 +1,5 @@
 import { whatsappUrl } from '@/constants/brand';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { track } from '@/lib/track';
 import { Sello } from './sello';
 
 // El título hace una pregunta y las dos opciones la responden: cada una abre
@@ -9,12 +8,12 @@ const opciones = [
   {
     titulo: 'Accidente de tránsito',
     detalle: 'Choques, motos y peatones en CABA y GBA',
-    mensaje: 'Hola VITA Abogados, tuve un accidente de tránsito y quiero consultar mi caso.',
+    mensaje: 'Hola VITA Abogados, los vi en la web. Tuve un accidente de tránsito y quiero consultar mi caso.',
   },
   {
     titulo: 'Accidente laboral',
     detalle: 'Reclamos a la ART en todo el país',
-    mensaje: 'Hola VITA Abogados, tuve un accidente laboral y quiero consultar por mi reclamo a la ART.',
+    mensaje: 'Hola VITA Abogados, los vi en la web. Tuve un accidente laboral y quiero consultar por mi reclamo a la ART.',
   },
 ];
 
@@ -38,7 +37,8 @@ export function Hero() {
                 href={whatsappUrl(opcion.mensaje)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track('click_whatsapp', { origen: 'portada', tipo: opcion.titulo })}
+                data-ubicacion="portada"
+                data-tipo={opcion.titulo}
               >
                 <span className="opcion-texto">
                   <strong>{opcion.titulo}</strong>

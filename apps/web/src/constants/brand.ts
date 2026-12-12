@@ -1,3 +1,5 @@
+import { mensajeWeb } from '@/lib/atribucion';
+
 /** Logo servido desde el propio sitio (el CDN de Hostinger dejó de responder). */
 export const LOGO_URL = '/logo-marca.png';
 export const LOGO_TRANSPARENT_URL = '/logo-marca.png';
@@ -34,8 +36,13 @@ export const PHONE_E164 = '+5491138582311';
 
 /** WhatsApp: solo números, con código de país y 9. Ej: '5491140000000'. */
 export const WHATSAPP_NUMBER = '5491138582311';
-/** Mensaje precargado por defecto al abrir WhatsApp. */
-export const WHATSAPP_DEFAULT_MESSAGE = 'Hola VITA Abogados, quiero hacer una consulta sobre mi caso.';
+/** Mensaje precargado por defecto al abrir WhatsApp. Lleva «los vi en la web» para que el CRM lo atribuya a la web. */
+export const WHATSAPP_DEFAULT_MESSAGE = 'Hola VITA Abogados, los vi en la web y quiero hacer una consulta sobre mi caso.';
+/**
+ * Frase fija que el CRM reconoce como consulta de esta web (cerebro/05 del CRM).
+ * `whatsappUrl()` la suma entre paréntesis a todos los mensajes prellenados.
+ */
+export const MARCA_WEB = 'desde la web de Estudio Jurídico Vita';
 
 export const EMAIL = 'estudiojuridicointegralvita@gmail.com';
 export const INSTAGRAM_HANDLE = '@estudiojuridicovita';
@@ -67,7 +74,8 @@ export const INDEXNOW_KEY = 'c092abc96ff50bd6c30bfc57c90c3b6c';
 
 /** Link de WhatsApp con un mensaje precargado (cada artículo manda uno propio). */
 export function whatsappUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
-  const text = encodeURIComponent(message);
+  // Siempre con «los vi en la web» y la marca: el CRM atribuye la consulta a la web.
+  const text = encodeURIComponent(mensajeWeb(message, MARCA_WEB));
   return WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
     : `https://api.whatsapp.com/send?text=${text}`;

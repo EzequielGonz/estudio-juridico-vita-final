@@ -110,7 +110,7 @@ export function LeadForm({ tipo, origen, whatsappMessage }: Props) {
           </div>
           <div className="whatsapp-option">
             <span>{CTA.form.whatsappIntro}</span>
-            <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer" onClick={() => track('click_whatsapp', { origen })}>
+            <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer" data-ubicacion="articulo-formulario">
               <WhatsAppIcon size={18} /> {CTA.final.whatsappLabel} <ArrowUpRight size={16} strokeWidth={1.5} />
             </a>
             {PHONE_URL && (

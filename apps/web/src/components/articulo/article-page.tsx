@@ -52,7 +52,7 @@ export function ArticlePage({ data, children }: Props) {
   const { page, breadcrumbs, related, hub } = data;
   const sections = page.sections.map(section => ({ ...section, id: slugify(section.title) }));
   const midAfter = Math.floor((sections.length - 1) / 2);
-  const whatsappMessage = `Hola, leí la guía "${page.nav}" en su web y quiero consultar mi caso.`;
+  const whatsappMessage = `Hola VITA Abogados, los vi en la web. Leí la guía "${page.nav}" y quiero consultar mi caso.`;
 
   const toc = [
     ...sections.map(section => ({ id: section.id, title: section.title })),

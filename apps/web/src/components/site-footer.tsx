@@ -13,7 +13,7 @@ export function SiteFooter() {
             <span className="footer-name">VITA Abogados<small>Estudio jurídico</small></span>
           </a>
           <p>Accidentes de tránsito en CABA y GBA. Accidentes laborales y reclamos a la ART en todo el país.</p>
-          <a className="footer-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a className="footer-cta" href={WHATSAPP_URL} data-ubicacion="pie" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> Escribinos por WhatsApp
           </a>
         </div>

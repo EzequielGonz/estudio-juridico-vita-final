@@ -7,6 +7,7 @@ export function FloatingWhatsApp() {
     <a
       className="floating-whatsapp"
       href={WHATSAPP_URL}
+      data-ubicacion="flotante"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp"

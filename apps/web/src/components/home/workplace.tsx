@@ -32,7 +32,7 @@ export function Workplace() {
           </ol>
         </div>
         <div className="seccion-acciones">
-          <a className="boton boton-oro" href={whatsappUrl('Hola VITA Abogados, tuve un accidente laboral y quiero consultar por mi reclamo a la ART.')} target="_blank" rel="noopener noreferrer">
+          <a className="boton boton-oro" href={whatsappUrl('Hola VITA Abogados, los vi en la web. Tuve un accidente laboral y quiero consultar por mi reclamo a la ART.')} data-ubicacion="laboral" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> Consultar por un accidente laboral
           </a>
           <Link className="enlace-guia" to="/accidentes-laborales/que-hacer-tras-un-accidente-de-trabajo" prefetch="intent">Qué hacer tras un accidente de trabajo</Link>

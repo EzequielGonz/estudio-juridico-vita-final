@@ -75,7 +75,7 @@ export function Contact() {
           <p>Completá el formulario y nos pondremos en contacto para conocer tu situación.</p>
           <div className="whatsapp-option">
             <span>¿Preferís escribirnos directamente?</span>
-            <a href={whatsappUrl('Hola VITA Abogados, quiero dejar mi consulta.')} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappUrl('Hola VITA Abogados, los vi en la web. Quiero dejar mi consulta.')} data-ubicacion="contacto" target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} /> Consultar por WhatsApp <ArrowUpRight size={16} strokeWidth={1.5} />
             </a>
           </div>

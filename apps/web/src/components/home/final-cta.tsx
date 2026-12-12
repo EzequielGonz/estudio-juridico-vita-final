@@ -10,7 +10,7 @@ export function FinalCta() {
           <p>Contanos qué ocurrió y te orientamos sobre las alternativas disponibles para tu caso.</p>
         </div>
         <div className="cierre-acciones">
-          <a className="boton boton-oro" href={whatsappUrl('Hola VITA Abogados, quiero que revisen mi caso.')} target="_blank" rel="noopener noreferrer">
+          <a className="boton boton-oro" href={whatsappUrl('Hola VITA Abogados, los vi en la web. Quiero que revisen mi caso.')} data-ubicacion="cierre" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> Escribinos por WhatsApp
           </a>
           <a className="boton boton-linea" href="#contacto">Dejar mis datos</a>

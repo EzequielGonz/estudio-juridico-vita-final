@@ -80,7 +80,7 @@ export function SiteHeader() {
         <nav className="cabecera-nav" aria-label="Navegación principal">
           {enlaces.map(item => enlace(item))}
         </nav>
-        <a className="cabecera-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+        <a className="cabecera-wa" href={WHATSAPP_URL} data-ubicacion="cabecera" target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon size={17} /> <span>WhatsApp</span>
         </a>
         <button
@@ -101,7 +101,7 @@ export function SiteHeader() {
           {enlaces.map(item => enlace(item, true))}
         </nav>
         <div className="menu-movil-pie">
-          <a className="menu-movil-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={cerrar}>
+          <a className="menu-movil-wa" href={WHATSAPP_URL} data-ubicacion="menu-movil" target="_blank" rel="noopener noreferrer" onClick={cerrar}>
             <WhatsAppIcon size={19} /> Escribinos por WhatsApp
           </a>
           {PHONE && PHONE_URL && <a className="menu-movil-tel" href={PHONE_URL}>{PHONE}</a>}

@@ -87,7 +87,7 @@ export function Traffic() {
             {conceptos.map(concepto => <li key={concepto}>{concepto}</li>)}
           </ul>
           <div className="seccion-acciones">
-            <a className="boton boton-noche" href={whatsappUrl('Hola VITA Abogados, tuve un accidente de tránsito y quiero consultar mi caso.')} target="_blank" rel="noopener noreferrer">
+            <a className="boton boton-noche" href={whatsappUrl('Hola VITA Abogados, los vi en la web. Tuve un accidente de tránsito y quiero consultar mi caso.')} data-ubicacion="transito" target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} /> Consultar por un choque
             </a>
             <Link className="enlace-guia" to="/accidentes-de-transito/que-hacer-despues-de-un-choque" prefetch="intent">Qué hacer después de un choque</Link>

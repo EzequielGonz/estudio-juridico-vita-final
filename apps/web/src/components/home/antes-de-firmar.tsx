@@ -38,7 +38,7 @@ export function AntesDeFirmar() {
             <li><strong>No firmes el mismo día.</strong> Tomate el tiempo de leerla con calma.</li>
             <li><strong>Consultanos antes de aceptar.</strong> Revisamos si contempla todo lo que perdiste.</li>
           </ol>
-          <a className="boton boton-noche" href={whatsappUrl('Hola VITA Abogados, me ofrecieron un acuerdo y quiero consultar antes de firmar.')} target="_blank" rel="noopener noreferrer">
+          <a className="boton boton-noche" href={whatsappUrl('Hola VITA Abogados, los vi en la web. Me ofrecieron un acuerdo y quiero consultar antes de firmar.')} data-ubicacion="antes-de-firmar" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> Consultar antes de firmar
           </a>
         </div>

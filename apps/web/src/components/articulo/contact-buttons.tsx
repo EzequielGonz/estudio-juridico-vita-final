@@ -37,7 +37,7 @@ export function ContactButtons({ whatsappMessage, origen, whatsappLabel, formLab
         href={whatsappUrl(whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => track('click_whatsapp', { origen })}
+        data-ubicacion="articulo-botones"
       >
         <WhatsAppIcon size={18} /> {whatsappLabel}
       </a>
