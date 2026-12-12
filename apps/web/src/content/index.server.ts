@@ -159,3 +159,16 @@ export function sitemapEntries(): { path: string; lastmod: string }[] {
     { path: '/guias', lastmod: latest },
   ];
 }
+
+/**
+ * Páginas publicadas agrupadas por silo, con title y description completos, para
+ * armar `/llms.txt` (T-26). El orden es el del registro (pilar primero).
+ */
+export function llmsGroups(): { silo: Page['silo']; entradas: { path: string; title: string; description: string }[] }[] {
+  const silos: Page['silo'][] = [];
+  for (const page of PUBLISHED) if (!silos.includes(page.silo)) silos.push(page.silo);
+  return silos.map(silo => ({
+    silo,
+    entradas: PUBLISHED.filter(page => page.silo === silo).map(({ path, title, description }) => ({ path, title, description })),
+  }));
+}

@@ -5,6 +5,7 @@ import { ArticleFinalCta } from '@/components/articulo/final-cta';
 import { LeadForm } from '@/components/articulo/lead-form';
 import { getGuiasHub } from '@/content/index.server';
 import { withBrand } from '@/lib/page-meta';
+import { GUIAS_META } from '@/lib/paginas-meta';
 import { breadcrumbSchema, legalServiceSchema } from '@/lib/schema';
 import { seo, siteOriginFrom } from '@/lib/seo';
 import { SHARE_IMAGE_URL } from '@/constants/brand';
@@ -20,8 +21,8 @@ export function loader() {
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
   return seo({ matches, location }, {
-    title: withBrand('Guías sobre accidentes de tránsito y laborales'),
-    description: 'Guías claras sobre accidentes de tránsito en Buenos Aires y accidentes laborales en todo el país: ART, indemnizaciones, plazos y cómo reclamar.',
+    title: withBrand(GUIAS_META.title),
+    description: GUIAS_META.description,
     path: PATH,
     image: SHARE_IMAGE_URL,
     jsonLd: [legalServiceSchema(origin), breadcrumbSchema(origin, BREADCRUMBS)],

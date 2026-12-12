@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import type { Route } from './+types/privacidad';
 import { EMAIL, FIRM_NAME, WHATSAPP_URL } from '@/constants/brand';
 import { withBrand } from '@/lib/page-meta';
+import { PRIVACIDAD_META } from '@/lib/paginas-meta';
 import { seo } from '@/lib/seo';
 
 const PATH = '/privacidad';
@@ -16,8 +17,8 @@ const ACTUALIZADA = '12 de diciembre de 2026';
 
 export function meta({ matches, location }: Route.MetaArgs) {
   return seo({ matches, location }, {
-    title: withBrand('Política de privacidad'),
-    description: 'Qué datos pedimos cuando nos consultás por la web o por WhatsApp, para qué los usamos, quién los guarda y cómo pedir que los corrijamos o los borremos.',
+    title: withBrand(PRIVACIDAD_META.title),
+    description: PRIVACIDAD_META.description,
     path: PATH,
   });
 }
