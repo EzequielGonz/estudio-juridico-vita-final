@@ -25,7 +25,7 @@ import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { FloatingWhatsApp } from '@/components/floating-whatsapp';
-import { LOGO_URL, SITE_URL, VERIFICATION } from '@/constants/brand';
+import { SITE_URL, VERIFICATION, WHATSAPP_URL } from '@/constants/brand';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet },
@@ -36,7 +36,11 @@ export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: fuentesStylesheet },
 	{ rel: 'stylesheet', href: pulidoStylesheet },
 	{ rel: 'stylesheet', href: premiumStylesheet },
-	{ rel: 'icon', href: LOGO_URL, type: 'image/png' },
+	// Íconos cuadrados sacados del isotipo (T-12): el logo de la marca es vertical y
+	// en la pestaña se veía achicado. El logo sigue en /logo-marca.png para el schema.
+	{ rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+	{ rel: 'icon', href: '/favicon-48.png', type: 'image/png', sizes: '48x48' },
+	{ rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' },
 	{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 ];
 
@@ -101,31 +105,39 @@ export default function App() {
 	return <><div className="ambient-bg" aria-hidden="true" /><SiteHeader /><Outlet /><SiteFooter /><FloatingWhatsApp /><MedicionCliente /></>;
 }
 
+/**
+ * Páginas de error en español (T-9): título propio, noindex, y salida a la
+ * portada y a WhatsApp. El detalle técnico solo se ve en desarrollo.
+ */
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	let message = 'Oops!';
-	let details = 'An unexpected error occurred.';
-	let stack: string | undefined;
-
-	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? '404' : 'Error';
-		details =
-			error.status === 404
-				? 'No encontramos la página solicitada.'
-				: error.statusText || details;
-	} else if (import.meta.env.DEV && error && error instanceof Error) {
-		details = error.message;
-		stack = error.stack;
-	}
+	const noEncontrada = isRouteErrorResponse(error) && error.status === 404;
+	const titulo = noEncontrada ? 'No encontramos esta página' : 'Algo salió mal';
+	const detalle = noEncontrada
+		? 'Puede que el enlace esté mal escrito o que la página ya no exista.'
+		: 'Tuvimos un problema al mostrar esta página. Probá de nuevo en un rato o escribinos por WhatsApp.';
+	const stack = !isRouteErrorResponse(error) && import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
 	return (
-		<main>
-			<h1>{message}</h1>
-			<p>{details}</p>
-			{stack ? (
-				<pre>
-					<code>{stack}</code>
-				</pre>
-			) : null}
+		<main className="doc-page">
+			<title>{`${titulo} | VITA Abogados`}</title>
+			<meta name="robots" content="noindex" />
+			<section className="doc-hero">
+				<div className="shell">
+					<div className="doc-hero-inner">
+						<h1>{titulo}</h1>
+						<p className="doc-lead">{detalle}</p>
+						<div className="hero-actions">
+							<a className="button button-dark" href="/">Ir al inicio</a>
+							<a className="button button-whatsapp" href={WHATSAPP_URL} data-ubicacion="pagina-de-error" target="_blank" rel="noopener noreferrer">Escribinos por WhatsApp</a>
+						</div>
+						{stack ? (
+							<pre>
+								<code>{stack}</code>
+							</pre>
+						) : null}
+					</div>
+				</div>
+			</section>
 		</main>
 	);
 }
