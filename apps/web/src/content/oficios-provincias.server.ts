@@ -1,10 +1,13 @@
 import type { Page } from './types';
+import { actualizada } from '@/lib/fechas';
 
 /** Recorta una descripción sin cortar palabras a la mitad (Google muestra ~160 caracteres). */
 const recortar = (texto: string, max = 160): string => (texto.length <= max ? texto : `${texto.slice(0, max - 1).replace(/[\s,.;:]+\S*$/, '')}…`);
 
 
 const D = '2026-09-28';
+/** Revisión declarada (D) o el último commit de este archivo, la más reciente (T-19). */
+const U = actualizada('oficios-provincias', D);
 const L = '/accidentes-laborales';
 
 /* ================================ OFICIOS ================================ */
@@ -148,10 +151,11 @@ function oficioToPage(o: Oficio): Page {
     kind: 'oficio',
     tipo: 'Accidente laboral',
     published: D,
-    updated: D,
+    updated: U,
     path: `${L}/${o.slug}`,
     title: o.titulo,
-    description: recortar(`${o.intro.split('. ')[0]}. Qué cubre la ART y cómo reclamar tu indemnización.`),
+    // Sin el punto final de la primera oración, para que no quede «..» (mismo caso que T-14).
+    description: recortar(`${o.intro.split('. ')[0].replace(/\.+$/, '')}. Qué cubre la ART y cómo reclamar tu indemnización.`),
     label: `Accidentes laborales en ${o.nombre.toLowerCase()}`,
     h1: 'Accidentes laborales',
     h1Em: o.h1Em,
@@ -236,7 +240,7 @@ function provinciaToPage(p: Provincia): Page {
     status: p.status,
     tipo: 'Accidente laboral',
     published: D,
-    updated: D,
+    updated: U,
     path: `${L}/${p.slug}`,
     title: `Abogados ART y accidentes laborales en ${p.nombre}`,
     description: `Reclamos a la ART ${p.en}: accidentes de trabajo, in itinere y enfermedades profesionales en ${lista(p.ciudades.slice(0, 2))}. Consultá tu caso.`,

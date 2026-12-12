@@ -1,6 +1,9 @@
 import type { Page } from './types';
+import { actualizada } from '@/lib/fechas';
 
 const D = '2026-09-28';
+/** Revisión declarada (D) o el último commit de este archivo, la más reciente (T-19). */
+const U = actualizada('guias', D);
 
 export const guiaPages: Page[] = [
   {
@@ -8,7 +11,7 @@ export const guiaPages: Page[] = [
     kind: 'guia',
     tipo: 'Accidente laboral',
     published: D,
-    updated: D,
+    updated: U,
     path: '/guias/glosario',
     title: 'Glosario de accidentes laborales y de tránsito',
     description:
@@ -77,7 +80,7 @@ export const guiaPages: Page[] = [
     kind: 'guia',
     tipo: 'Accidente de tránsito',
     published: D,
-    updated: D,
+    updated: U,
     path: '/guias/documentos-para-iniciar-un-reclamo',
     title: 'Qué documentos necesitás para iniciar un reclamo',
     description:

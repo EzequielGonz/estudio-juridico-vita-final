@@ -1,4 +1,5 @@
 import type { Page } from './types';
+import { actualizada } from '@/lib/fechas';
 
 /**
  * Páginas locales del silo de tránsito (AMBA).
@@ -226,6 +227,8 @@ export const zonas: Zona[] = [
 ];
 
 const D = '2026-09-28';
+/** Revisión declarada (D) o el último commit de este archivo, la más reciente (T-19). */
+const U = actualizada('zonas', D);
 const T = '/accidentes-de-transito';
 
 const lista = (items: string[]) => {
@@ -241,7 +244,7 @@ function zonaToPage(z: Zona): Page {
     status: z.status ?? 'publicado',
     tipo: 'Accidente de tránsito',
     published: D,
-    updated: D,
+    updated: U,
     path: `${T}/${z.slug}`,
     title: `Abogados de accidentes de tránsito en ${z.nombre}`,
     description: `Reclamos por accidentes de tránsito ${z.en}: choques, motos, peatones y colectivos en ${lista(z.localidades.slice(0, 3))}. Consultá tu caso.`,

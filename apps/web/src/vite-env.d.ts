@@ -22,3 +22,5 @@ declare module 'virtual:session-journal-client';
 /** Fechas del último cambio (AAAA-MM-DD), calculadas al compilar en vite.config.ts. */
 declare const __FECHA_CONTENIDO__: string | undefined;
 declare const __FECHA_PORTADA__: string | undefined;
+/** Último cambio de cada archivo de `src/content` (clave: nombre sin `.server.ts`). */
+declare const __FECHAS_CONTENIDO__: Record<string, string> | undefined;

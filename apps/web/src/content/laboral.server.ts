@@ -1,13 +1,16 @@
 import type { Page } from './types';
+import { actualizada } from '@/lib/fechas';
 
 const D = '2026-09-28';
+/** Revisión declarada (D) o el último commit de este archivo, la más reciente (T-19). */
+const U = actualizada('laboral', D);
 const L = '/accidentes-laborales';
 
 const base = {
   silo: 'laboral',
   kind: 'guia',
   published: D,
-  updated: D,
+  updated: U,
   tipo: 'Accidente laboral',
 } as const;
 
