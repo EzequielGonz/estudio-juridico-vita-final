@@ -40,6 +40,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom shell">
         <span>© {new Date().getFullYear()} VITA Abogados. Estudio jurídico.</span>
+        <Link to="/privacidad">Política de privacidad</Link>
         <a href="#inicio" className="footer-top">Volver arriba ↑</a>
       </div>
     </footer>

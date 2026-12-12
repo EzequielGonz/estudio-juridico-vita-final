@@ -11,7 +11,7 @@ import { SHARE_IMAGE_URL } from '@/constants/brand';
 
 const PATH = '/guias';
 const BREADCRUMBS = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: PATH }];
-const WHATSAPP_MESSAGE = 'Hola, leí las guías de su web y quiero consultar mi caso.';
+const WHATSAPP_MESSAGE = 'Hola VITA Abogados, los vi en la web. Leí las guías y quiero consultar mi caso.';
 
 export function loader() {
   return { groups: getGuiasHub() };

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { submitLead } from '@/lib/leads';
@@ -90,7 +91,7 @@ export function Contact() {
               <button type="button" className="text-link" onClick={() => setStatus('idle')}>Enviar otra consulta <ArrowUpRight size={16} /></button>
             </div>
           ) : (
-            <form noValidate onSubmit={submit}>
+            <form method="post" action="/consulta" noValidate onSubmit={submit}>
               <p className="form-title">Contanos tu caso</p>
               <div className="form-fields">
                 <div className="form-pair">{input('nombre')}{input('apellido')}</div>
@@ -113,7 +114,7 @@ export function Contact() {
               </div>
               {status === 'error' && <p className="submit-error" role="alert">No pudimos enviar tu consulta. Por favor, intentá nuevamente.</p>}
               <div className="form-bottom">
-                <span>Tu información será tratada con confidencialidad.</span>
+                <span>Usamos tus datos solo para responder tu consulta. <Link to="/privacidad">Política de privacidad</Link>.</span>
                 <button className="button button-dark" type="submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Enviando…' : 'Enviar consulta'} <ArrowUpRight size={17} strokeWidth={1.5} />
                 </button>

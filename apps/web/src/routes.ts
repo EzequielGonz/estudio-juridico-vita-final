@@ -16,6 +16,10 @@ export default [
 	route('guias', 'routes/seo-guias.tsx'),
 	route('guias/:slug', 'routes/seo-guias-slug.tsx'),
 
+	// Privacidad (Ley 25.326) y destino de los formularios sin JavaScript (T-3)
+	route('privacidad', 'routes/privacidad.tsx'),
+	route('consulta', 'routes/consulta.tsx'),
+
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
 	route('robots.txt', 'routes/robots.txt.ts'),
 	route('indexnow.txt', 'routes/indexnow.txt.ts'),
